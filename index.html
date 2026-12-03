@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mempertahankan Kemerdekaan Indonesia</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101820;
+    color: white;
+    line-height: 1.7;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(10,15,20,0.94);
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid #444;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff4545;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #ff4545;
+}
+
+/* HERO / PEMBUKA */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px 50px;
+    overflow: hidden;
+
+    background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.8)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Sang%20Saka%20Merah%20Putih%20being%20flown%20for%20the%20first%20time%20(High%20Scan).jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+/* LAPISAN HUJAN */
+.rain {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* TITIK AIR HUJAN */
+.drop {
+    position: absolute;
+    top: -100px;
+    width: 2px;
+    height: 65px;
+    background: linear-gradient(
+        transparent,
+        rgba(210,225,255,0.8)
+    );
+    animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(120vh);
+    }
+}
+
+/* PETIR */
+.lightning {
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+    animation: thunder 7s infinite;
+}
+
+@keyframes thunder {
+    0%, 90%, 94%, 97%, 100% {
+        opacity: 0;
+    }
+    91% {
+        opacity: 0.7;
+    }
+    92% {
+        opacity: 0;
+    }
+    95% {
+        opacity: 0.9;
+    }
+    96% {
+        opacity: 0.1;
+    }
+}
+
+/* ISI PEMBUKA */
+.hero-content {
+    position: relative;
+    z-index: 4;
+    animation: muncul 1.5s ease;
+}
+
+.bendera {
+    width: 100px;
+    height: 65px;
+    margin: 0 auto 25px;
+    animation: goyang 2s infinite ease-in-out;
+    box-shadow: 0 5px 20px #000;
+}
+
+.merah {
+    height: 50%;
+    background: #e60000;
+}
+
+.putih {
+    height: 50%;
+    background: white;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 7vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ff4242;
+}
+
+.hero p {
+    color: #ddd;
+    max-width: 650px;
+    margin: auto;
+}
+
+.tombol {
+    display: inline-block;
+    background: #d92323;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 30px;
+    transition: .3s;
+}
+
+.tombol:hover {
+    background: white;
+    color: #d92323;
+    transform: scale(1.08);
+}
+
+/* SECTION */
+section {
+    padding: 90px 8%;
+}
+
+.judul {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.judul h2 {
+    font-size: 32px;
+    color: #ff4545;
+}
+
+.judul p {
+    color: #aaa;
+}
+
+.intro {
+    background: #18232d;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: justify;
+    max-width: 950px;
+    margin: auto;
+}
+
+/* KARTU */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #202d38;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .4s;
+    border: 1px solid #35434f;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px #0008;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    color: #ff5555;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #ddd;
+    font-size: 14px;
+}
+
+/* TIMELINE */
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    border-left: 3px solid #e83333;
+    padding-left: 30px;
+}
+
+.event {
+    position: relative;
+    background: #202d38;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.event::before {
+    content: "";
+    position: absolute;
+    left: -40px;
+    top: 25px;
+    width: 15px;
+    height: 15px;
+    background: #ff4545;
+    border-radius: 50%;
+}
+
+.event h3 {
+    color: #ff5555;
+}
+
+/* TOKOH */
+.tokoh {
+    text-align: center;
+    padding: 25px;
+    background: #202d38;
+    border-radius: 15px;
+}
+
+.tokoh h3 {
+    color: #ff5555;
+}
+
+/* KESIMPULAN */
+.kesimpulan {
+    text-align: center;
+    background: linear-gradient(120deg,#a10f0f,#19232d);
+    padding: 65px 10%;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080d12;
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* ANIMASI SCROLL */
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: all .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes goyang {
+    0%,100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+/* TAMPILAN HP */
+@media(max-width:650px) {
+    nav {
+        padding: 12px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    nav a {
+        margin-left: 7px;
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .judul h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGASI -->
+<nav>
+    <div class="logo">INDONESIA MERDEKA</div>
+    <div>
+        <a href="#beranda">Home</a>
+        <a href="#sejarah">Sejarah</a>
+        <a href="#perjuangan">Perjuangan</a>
+        <a href="#tokoh">Tokoh</a>
+    </div>
+</nav>
+
+<!-- PEMBUKA DENGAN HUJAN DAN PETIR -->
+<header class="hero" id="beranda">
+
+    <div class="rain" id="rain"></div>
+    <div class="lightning"></div>
+
+    <div class="hero-content">
+
+        <div class="bendera">
+            <div class="merah"></div>
+            <div class="putih"></div>
+        </div>
+
+        <h1>
+            UPAYA MEMPERTAHANKAN<br>
+            <span>KEMERDEKAAN INDONESIA</span>
+        </h1>
+
+        <p>
+            Perjuangan bangsa Indonesia setelah Proklamasi
+            17 Agustus 1945 untuk menjaga kemerdekaan
+            dari ancaman bangsa asing.
+        </p>
+
+        <a href="#sejarah" class="tombol">
+            Jelajahi Sejarah ↓
+        </a>
+
+    </div>
+</header>
+
+<!-- LATAR BELAKANG -->
+<section id="sejarah">
+
+    <div class="judul reveal">
+        <h2>Latar Belakang Sejarah</h2>
+        <p>Perjalanan Indonesia setelah proklamasi</p>
+    </div>
+
+    <div class="intro reveal">
+        <p>
+            Indonesia memproklamasikan kemerdekaannya pada
+            17 Agustus 1945. Namun, kemerdekaan tersebut
+            belum sepenuhnya aman. Belanda berusaha kembali
+            menguasai Indonesia dengan membonceng kedatangan
+            Sekutu setelah Jepang menyerah.
+
+            <br><br>
+
+            Bangsa Indonesia tidak tinggal diam. Rakyat,
+            tentara, dan pemerintah bersatu melakukan
+            berbagai perjuangan, baik melalui pertempuran
+            maupun jalur diplomasi. Perjuangan tersebut
+            bertujuan mempertahankan kedaulatan dan
+            kemerdekaan Republik Indonesia.
+        </p>
+    </div>
+</section>
+
+<!-- PERJUANGAN FISIK -->
+<section id="perjuangan">
+
+    <div class="judul reveal">
+        <h2>Perjuangan Fisik</h2>
+        <p>Perlawanan rakyat Indonesia di berbagai daerah</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card reveal">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Diorama%20Perjuangan%20Rakyat%20Surabaya%20%E2%80%93%20Pertempuran%2010%20November%201945.jpg">
+            <div class="card-content">
+                <h3>1. Pertempuran Surabaya</h3>
+                <p>
+                    Terjadi pada 10 November 1945.
+                    Rakyat Surabaya melakukan perlawanan
+                    terhadap pasukan Sekutu. Semangat
+                    perjuangan rakyat menjadikan peristiwa
+                    ini sebagai simbol keberanian bangsa.
+                </p>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandung%20Lautan%20Api.jpg">
+            <div class="card-content">
+                <h3>2. Bandung Lautan Api</h3>
+                <p>
+                    Terjadi pada 23 Maret 1946.
+                    Rakyat dan pejuang membumihanguskan
+                    sebagian wilayah Bandung agar tidak
+                    dimanfaatkan oleh pihak Sekutu.
+                </p>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/IWM-SE-5865-tank-Surabaya-19451127.jpg">
+            <div class="card-content">
+                <h3>3. Pertempuran Ambarawa</h3>
+                <p>
+                    Berlangsung pada November hingga
+                    Desember 1945. Pasukan Indonesia
+                    di bawah pimpinan Kolonel Soedirman
+                    berhasil memukul mundur Sekutu.
+                </p>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Battle%20of%20Surabaya%20-%20British%20Troops%2C%20Impressions%20of%20the%20Fight%20...%20in%20Indonesia%2C%20p16.jpg">
+            <div class="card-content">
+                <h3>4. Medan Area</h3>
+                <p>
+                    Perlawanan rakyat Medan terhadap
+                    Sekutu dan NICA dimulai pada
+                    Oktober 1945. Perjuangan ini
+                    menunjukkan semangat rakyat Sumatra
+                    mempertahankan kemerdekaan.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DIPLOMASI -->
+<section id="diplomasi">
+
+    <div class="judul reveal">
+        <h2>Perjuangan Diplomasi</h2>
+        <p>Mempertahankan kemerdekaan melalui perundingan</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card reveal">
+            <div class="card-content">
+                <h3>Linggarjati (1946)</h3>
+                <p>
+                    Belanda mengakui secara de facto
+                    wilayah Republik Indonesia meliputi
+                    Jawa, Madura, dan Sumatra.
+                </p>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <div class="card-content">
+                <h3>Perjanjian Renville (1948)</h3>
+                <p>
+                    Perundingan yang menghasilkan
+                    kesepakatan gencatan senjata dan
+                    garis demarkasi yang dikenal
+                    sebagai Garis Van Mook.
+                </p>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <div class="card-content">
+                <h3>Roem-Royen (1949)</h3>
+                <p>
+                    Menghasilkan kesepakatan untuk
+                    menghentikan konflik dan
+                    mengembalikan pemerintahan
+                    Republik Indonesia ke Yogyakarta.
+                </p>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <div class="card-content">
+                <h3>Konferensi Meja Bundar (1949)</h3>
+                <p>
+                    Menghasilkan kesepakatan penyerahan
+                    kedaulatan kepada Republik Indonesia
+                    Serikat pada 27 Desember 1949.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+
+    <div class="judul reveal">
+        <h2>Timeline Perjuangan</h2>
+        <p>Peristiwa penting tahun 1945–1949</p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="event reveal">
+            <h3>17 Agustus 1945</h3>
+            <p>Proklamasi Kemerdekaan Indonesia.</p>
+        </div>
+
+        <div class="event reveal">
+            <h3>10 November 1945</h3>
+            <p>Pertempuran besar di Surabaya.</p>
+        </div>
+
+        <div class="event reveal">
+            <h3>23 Maret 1946</h3>
+            <p>Peristiwa Bandung Lautan Api.</p>
+        </div>
+
+        <div class="event reveal">
+            <h3>25 Maret 1947</h3>
+            <p>Penandatanganan Perjanjian Linggarjati.</p>
+        </div>
+
+        <div class="event reveal">
+            <h3>17 Januari 1948</h3>
+            <p>Penandatanganan Perjanjian Renville.</p>
+        </div>
+
+        <div class="event reveal">
+            <h3>7 Mei 1949</h3>
+            <p>Persetujuan Roem-Royen.</p>
+        </div>
+
+        <div class="event reveal">
+            <h3>27 Desember 1949</h3>
+            <p>Penyerahan kedaulatan kepada RIS.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TOKOH -->
+<section id="tokoh">
+
+    <div class="judul reveal">
+        <h2>Tokoh Perjuangan</h2>
+        <p>Tokoh yang berperan mempertahankan kemerdekaan</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="tokoh reveal">
+            <h3>Soekarno</h3>
+            <p>Proklamator dan Presiden pertama Indonesia.</p>
+        </div>
+
+        <div class="tokoh reveal">
+            <h3>Mohammad Hatta</h3>
+            <p>Proklamator dan tokoh diplomasi Indonesia.</p>
+        </div>
+
+        <div class="tokoh reveal">
+            <h3>Jenderal Soedirman</h3>
+            <p>Panglima Besar yang memimpin perjuangan militer.</p>
+        </div>
+
+        <div class="tokoh reveal">
+            <h3>Bung Tomo</h3>
+            <p>Tokoh yang membangkitkan semangat rakyat Surabaya.</p>
+        </div>
+
+        <div class="tokoh reveal">
+            <h3>Sutan Sjahrir</h3>
+            <p>Perdana Menteri dan tokoh diplomasi Indonesia.</p>
+        </div>
+
+        <div class="tokoh reveal">
+            <h3>Agus Salim</h3>
+            <p>Tokoh diplomasi yang memperjuangkan pengakuan Indonesia.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- KESIMPULAN -->
+<section class="kesimpulan reveal">
+
+    <h2>Kesimpulan</h2>
+
+    <p>
+        Mempertahankan kemerdekaan Indonesia membutuhkan
+        persatuan, keberanian, pengorbanan, dan kecerdasan
+        dalam berdiplomasi. Perjuangan para pahlawan
+        membuktikan bahwa kemerdekaan bukan hanya
+        diperoleh melalui proklamasi, tetapi juga harus
+        dipertahankan bersama-sama.
+    </p>
+
+    <h2 style="margin-top:25px;color:white;">
+        MERDEKA ATAU MATI!
+    </h2>
+
+</section>
+
+<footer>
+    <p>Website Sejarah Indonesia | 1945–1949</p>
+    <p>Dibuat untuk Media Pembelajaran Sejarah</p>
+    <p>© 2026 - Semangat Mempertahankan Kemerdekaan</p>
+</footer>
+
+<script>
+
+// MEMBUAT ANIMASI HUJAN
+const rain = document.getElementById("rain");
+
+for (let i = 0; i < 100; i++) {
+
+    const drop = document.createElement("div");
+
+    drop.className = "drop";
+
+    drop.style.left = Math.random() * 100 + "%";
+
+    drop.style.animationDuration =
+        (0.5 + Math.random() * 0.8) + "s";
+
+    drop.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    rain.appendChild(drop);
+}
+
+// ANIMASI SAAT HALAMAN DIGULIR
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
