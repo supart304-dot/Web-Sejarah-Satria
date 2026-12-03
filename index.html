@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mempertahankan Kemerdekaan Indonesia</title>
+<title>Pertempuran Bojong Kokosan 1945</title>
 
 <style>
 * {
@@ -15,311 +15,468 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #101820;
-    color: white;
-    line-height: 1.7;
+    font-family: Georgia, serif;
+    background: #101010;
+    color: #f5eee0;
+    overflow-x: hidden;
 }
 
-/* NAVBAR */
+:root {
+    --gold: #d5a64b;
+    --red: #8c211c;
+}
+
 nav {
     position: fixed;
     top: 0;
     width: 100%;
-    background: rgba(10,15,20,0.94);
-    padding: 15px 7%;
+    padding: 18px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background: rgba(10,10,10,.95);
     z-index: 1000;
-    border-bottom: 1px solid #444;
+    border-bottom: 1px solid #65451f;
 }
 
 .logo {
-    font-size: 20px;
+    color: var(--gold);
+    font-size: 19px;
     font-weight: bold;
-    color: #ff4545;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 22px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 18px;
     font-size: 13px;
 }
 
 nav a:hover {
-    color: #ff4545;
+    color: var(--gold);
 }
 
-/* HERO / PEMBUKA */
+.menu {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HALAMAN PEMBUKA */
 .hero {
-    position: relative;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 100px 20px 50px;
+    padding: 120px 20px 80px;
+    position: relative;
     overflow: hidden;
 
     background:
-    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.8)),
-    url("https://commons.wikimedia.org/wiki/Special:FilePath/Sang%20Saka%20Merah%20Putih%20being%20flown%20for%20the%20first%20time%20(High%20Scan).jpg");
-
-    background-size: cover;
-    background-position: center;
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),
+    url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=80")
+    center/cover;
 }
 
-/* LAPISAN HUJAN */
+/* HUJAN */
 .rain {
     position: absolute;
-    inset: 0;
-    overflow: hidden;
+    inset: -100px;
+    z-index: 1;
     pointer-events: none;
-    z-index: 2;
-}
-
-/* TITIK AIR HUJAN */
-.drop {
-    position: absolute;
-    top: -100px;
-    width: 2px;
-    height: 65px;
-    background: linear-gradient(
-        transparent,
-        rgba(210,225,255,0.8)
+    background-image:
+    repeating-linear-gradient(
+        105deg,
+        transparent 0px,
+        transparent 12px,
+        rgba(210,225,255,.4) 13px,
+        transparent 14px
     );
-    animation: rainFall linear infinite;
+    background-size: 35px 70px;
+    animation: hujan .35s linear infinite;
+    opacity: .65;
 }
 
-@keyframes rainFall {
-    from {
-        transform: translateY(0);
-    }
-    to {
-        transform: translateY(120vh);
-    }
+@keyframes hujan {
+    from { background-position: 0 0; }
+    to { background-position: -20px 70px; }
 }
 
 /* PETIR */
 .lightning {
     position: absolute;
     inset: 0;
+    z-index: 1;
     background: white;
-    opacity: 0;
     pointer-events: none;
-    z-index: 3;
-    animation: thunder 7s infinite;
+    opacity: 0;
+    animation: petir 7s infinite;
 }
 
-@keyframes thunder {
-    0%, 90%, 94%, 97%, 100% {
-        opacity: 0;
-    }
-    91% {
-        opacity: 0.7;
-    }
-    92% {
-        opacity: 0;
-    }
-    95% {
-        opacity: 0.9;
-    }
-    96% {
-        opacity: 0.1;
-    }
+@keyframes petir {
+    0%, 87%, 90%, 93%, 100% { opacity: 0; }
+    88% { opacity: .4; }
+    89% { opacity: .08; }
+    91% { opacity: .5; }
+    92% { opacity: 0; }
 }
 
-/* ISI PEMBUKA */
 .hero-content {
     position: relative;
-    z-index: 4;
+    z-index: 2;
+    max-width: 850px;
     animation: muncul 1.5s ease;
 }
 
-.bendera {
-    width: 100px;
-    height: 65px;
-    margin: 0 auto 25px;
-    animation: goyang 2s infinite ease-in-out;
-    box-shadow: 0 5px 20px #000;
-}
-
-.merah {
-    height: 50%;
-    background: #e60000;
-}
-
-.putih {
-    height: 50%;
-    background: white;
+.hero small {
+    color: var(--gold);
+    letter-spacing: 5px;
 }
 
 .hero h1 {
-    font-size: clamp(32px, 7vw, 65px);
-    line-height: 1.2;
-    margin-bottom: 20px;
+    font-size: clamp(38px,7vw,75px);
+    margin: 25px 0;
+    line-height: 1.12;
 }
 
 .hero h1 span {
-    color: #ff4242;
+    color: var(--gold);
 }
 
 .hero p {
     color: #ddd;
-    max-width: 650px;
-    margin: auto;
+    line-height: 1.8;
 }
 
-.tombol {
+.btn {
     display: inline-block;
-    background: #d92323;
-    color: white;
-    padding: 13px 28px;
-    border-radius: 30px;
-    text-decoration: none;
     margin-top: 30px;
-    transition: .3s;
+    padding: 14px 30px;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    transition: .4s;
 }
 
-.tombol:hover {
-    background: white;
-    color: #d92323;
-    transform: scale(1.08);
+.btn:hover {
+    background: var(--gold);
+    color: black;
+    transform: translateY(-5px);
 }
 
-/* SECTION */
 section {
-    padding: 90px 8%;
+    padding: 100px 8%;
 }
 
-.judul {
+.section-title {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 50px;
 }
 
-.judul h2 {
-    font-size: 32px;
-    color: #ff4545;
+.section-title small {
+    color: var(--gold);
+    letter-spacing: 4px;
 }
 
-.judul p {
+.section-title h2 {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.section-title p {
     color: #aaa;
 }
 
-.intro {
-    background: #18232d;
-    border-radius: 15px;
-    padding: 30px;
-    text-align: justify;
-    max-width: 950px;
-    margin: auto;
+/* SEJARAH */
+.about {
+    background: #171717;
 }
 
-/* KARTU */
-.grid {
+.about-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-image {
+    min-height: 350px;
+    background:
+    linear-gradient(#0005,#0008),
+    url("https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1000&q=80")
+    center/cover;
+    border: 2px solid var(--gold);
+}
+
+.about-text h3 {
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    line-height: 1.9;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.highlight {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.fact {
+    background: #24201b;
+    border: 1px solid #65451f;
+    padding: 25px;
+    text-align: center;
+}
+
+.fact h3 {
+    color: var(--gold);
+    font-size: 24px;
+}
+
+.fact p {
+    color: #bbb;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* PERJUANGAN */
+.perjuangan {
+    background: #101010;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
     gap: 25px;
 }
 
 .card {
-    background: #202d38;
-    border-radius: 15px;
-    overflow: hidden;
+    background: #1d1d1d;
+    border: 1px solid #44351e;
+    padding: 30px;
     transition: .4s;
-    border: 1px solid #35434f;
 }
 
 .card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
+    border-color: var(--gold);
     box-shadow: 0 10px 30px #0008;
 }
 
-.card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
-
-.card-content {
-    padding: 22px;
+.number {
+    color: var(--gold);
+    font-size: 35px;
+    font-weight: bold;
 }
 
 .card h3 {
-    color: #ff5555;
-    margin-bottom: 10px;
+    margin: 15px 0;
+    color: #f0d69f;
 }
 
 .card p {
-    color: #ddd;
-    font-size: 14px;
+    line-height: 1.8;
+    color: #bbb;
 }
 
 /* TIMELINE */
 .timeline {
+    background: #191512;
+}
+
+.timeline-list {
     max-width: 800px;
     margin: auto;
-    border-left: 3px solid #e83333;
-    padding-left: 30px;
+    border-left: 2px solid var(--gold);
+    padding-left: 35px;
 }
 
 .event {
     position: relative;
-    background: #202d38;
-    padding: 22px;
-    border-radius: 12px;
-    margin-bottom: 25px;
+    margin-bottom: 45px;
 }
 
 .event::before {
     content: "";
     position: absolute;
-    left: -40px;
-    top: 25px;
-    width: 15px;
-    height: 15px;
-    background: #ff4545;
+    left: -43px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 15px var(--gold);
 }
 
 .event h3 {
-    color: #ff5555;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.event p {
+    color: #ccc;
+    line-height: 1.8;
 }
 
 /* TOKOH */
 .tokoh {
-    text-align: center;
-    padding: 25px;
-    background: #202d38;
-    border-radius: 15px;
+    background: #101010;
 }
 
-.tokoh h3 {
-    color: #ff5555;
+.people {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.person {
+    padding: 30px 20px;
+    text-align: center;
+    background: #202020;
+    border-bottom: 3px solid var(--gold);
+    transition: .4s;
+}
+
+.person:hover {
+    transform: scale(1.04);
+}
+
+.symbol {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.person h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.person p {
+    color: #bbb;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* DAMPAK */
+.impact {
+    background: #1a1512;
+}
+
+.impact-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: #24201b;
+    border-left: 4px solid var(--gold);
+}
+
+.impact-box p {
+    color: #ccc;
+    line-height: 2;
 }
 
 /* KESIMPULAN */
-.kesimpulan {
+.conclusion {
     text-align: center;
-    background: linear-gradient(120deg,#a10f0f,#19232d);
-    padding: 65px 10%;
+    background:
+    linear-gradient(#000c,#000d),
+    url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80")
+    center/cover;
 }
 
-footer {
+.conclusion h2 {
+    color: var(--gold);
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.conclusion p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 2;
+    color: #ddd;
+}
+
+/* IDENTITAS PEMBUAT */
+.identity {
+    background: #171717;
     text-align: center;
-    padding: 25px;
-    background: #080d12;
+}
+
+.identity-card {
+    max-width: 550px;
+    margin: auto;
+    padding: 40px 25px;
+    background: linear-gradient(145deg,#292016,#171717);
+    border: 1px solid var(--gold);
+    box-shadow: 0 10px 35px #0008;
+}
+
+.identity-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.identity-card h3 {
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.identity-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 5px;
+    border-bottom: 1px solid #59472b;
+    text-align: left;
+}
+
+.identity-row span:first-child {
     color: #aaa;
-    font-size: 13px;
+}
+
+.identity-row span:last-child {
+    color: white;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    background: #080808;
+    text-align: center;
+    padding: 35px 15px;
+    color: #999;
+    border-top: 1px solid #65451f;
+}
+
+footer strong {
+    color: var(--gold);
 }
 
 /* ANIMASI SCROLL */
 .reveal {
     opacity: 0;
     transform: translateY(45px);
-    transition: all .8s ease;
+    transition: 1s ease;
 }
 
 .reveal.active {
@@ -330,7 +487,7 @@ footer {
 @keyframes muncul {
     from {
         opacity: 0;
-        transform: translateY(40px);
+        transform: translateY(35px);
     }
     to {
         opacity: 1;
@@ -338,34 +495,48 @@ footer {
     }
 }
 
-@keyframes goyang {
-    0%,100% { transform: rotate(-3deg); }
-    50% { transform: rotate(3deg); }
-}
-
-/* TAMPILAN HP */
-@media(max-width:650px) {
-    nav {
-        padding: 12px;
-        flex-wrap: wrap;
-        gap: 10px;
+/* RESPONSIVE HP */
+@media(max-width:768px) {
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 65px;
+        right: 0;
+        width: 100%;
+        padding: 25px;
+        background: #111;
+        flex-direction: column;
+        text-align: center;
     }
 
-    nav a {
-        margin-left: 7px;
-        font-size: 11px;
+    nav ul.show {
+        display: flex;
     }
 
-    .logo {
-        font-size: 16px;
+    .menu {
+        display: block;
+    }
+
+    .about-grid,
+    .cards,
+    .people {
+        grid-template-columns: 1fr;
+    }
+
+    .facts {
+        grid-template-columns: 1fr;
     }
 
     section {
-        padding: 75px 6%;
+        padding: 80px 7%;
     }
 
-    .judul h2 {
-        font-size: 26px;
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .identity-row {
+        font-size: 14px;
     }
 }
 </style>
@@ -373,360 +544,386 @@ footer {
 
 <body>
 
-<!-- NAVIGASI -->
 <nav>
-    <div class="logo">INDONESIA MERDEKA</div>
-    <div>
-        <a href="#beranda">Home</a>
-        <a href="#sejarah">Sejarah</a>
-        <a href="#perjuangan">Perjuangan</a>
-        <a href="#tokoh">Tokoh</a>
-    </div>
+    <div class="logo">BOJONG KOKOSAN</div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <ul id="navMenu">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#sejarah" onclick="closeMenu()">Sejarah</a></li>
+        <li><a href="#perjuangan" onclick="closeMenu()">Perjuangan</a></li>
+        <li><a href="#timeline" onclick="closeMenu()">Timeline</a></li>
+        <li><a href="#tokoh" onclick="closeMenu()">Tokoh</a></li>
+        <li><a href="#pembuat" onclick="closeMenu()">Pembuat</a></li>
+    </ul>
 </nav>
 
-<!-- PEMBUKA DENGAN HUJAN DAN PETIR -->
-<header class="hero" id="beranda">
+<!-- HOME -->
+<header class="hero" id="home">
 
-    <div class="rain" id="rain"></div>
+    <div class="rain"></div>
     <div class="lightning"></div>
 
     <div class="hero-content">
+        <small>SEJARAH PERJUANGAN INDONESIA</small>
 
-        <div class="bendera">
-            <div class="merah"></div>
-            <div class="putih"></div>
-        </div>
-
-        <h1>
-            UPAYA MEMPERTAHANKAN<br>
-            <span>KEMERDEKAAN INDONESIA</span>
-        </h1>
+        <h1>PERTEMPURAN<br>
+        <span>BOJONG KOKOSAN</span></h1>
 
         <p>
-            Perjuangan bangsa Indonesia setelah Proklamasi
-            17 Agustus 1945 untuk menjaga kemerdekaan
-            dari ancaman bangsa asing.
+        Kisah perjuangan rakyat Sukabumi dalam
+        mempertahankan kemerdekaan Indonesia
+        dari ancaman kembalinya kekuasaan asing.
         </p>
 
-        <a href="#sejarah" class="tombol">
-            Jelajahi Sejarah ↓
+        <a href="#sejarah" class="btn">
+        JELAJAHI SEJARAH ↓
         </a>
-
     </div>
 </header>
 
-<!-- LATAR BELAKANG -->
-<section id="sejarah">
+<!-- SEJARAH -->
+<section class="about" id="sejarah">
 
-    <div class="judul reveal">
-        <h2>Latar Belakang Sejarah</h2>
-        <p>Perjalanan Indonesia setelah proklamasi</p>
+    <div class="section-title reveal">
+        <small>LATAR BELAKANG</small>
+        <h2>Sejarah Bojong Kokosan</h2>
+        <p>Perjuangan rakyat Sukabumi tahun 1945</p>
     </div>
 
-    <div class="intro reveal">
-        <p>
-            Indonesia memproklamasikan kemerdekaannya pada
-            17 Agustus 1945. Namun, kemerdekaan tersebut
-            belum sepenuhnya aman. Belanda berusaha kembali
-            menguasai Indonesia dengan membonceng kedatangan
-            Sekutu setelah Jepang menyerah.
+    <div class="about-grid reveal">
+        <div class="about-image"></div>
 
-            <br><br>
+        <div class="about-text">
+            <h3>Awal Mula Pertempuran</h3>
 
-            Bangsa Indonesia tidak tinggal diam. Rakyat,
-            tentara, dan pemerintah bersatu melakukan
-            berbagai perjuangan, baik melalui pertempuran
-            maupun jalur diplomasi. Perjuangan tersebut
-            bertujuan mempertahankan kedaulatan dan
-            kemerdekaan Republik Indonesia.
-        </p>
+            <p>
+            Setelah Indonesia memproklamasikan kemerdekaan
+            pada 17 Agustus 1945, bangsa Indonesia masih
+            menghadapi ancaman dari pihak asing yang
+            berusaha kembali menguasai wilayah Indonesia.
+            </p>
+
+            <p>
+            Di wilayah Sukabumi, Jawa Barat, terjadi
+            ketegangan antara para pejuang Indonesia
+            dengan pasukan Sekutu dan NICA yang bergerak
+            melalui jalur Bogor menuju Sukabumi.
+            </p>
+
+            <p>
+            Pada tanggal <span class="highlight">9 Desember 1945</span>,
+            terjadilah pertempuran di Bojong Kokosan,
+            Kecamatan Parungkuda, Kabupaten Sukabumi.
+            Peristiwa ini menjadi salah satu bukti
+            keberanian rakyat dalam mempertahankan kemerdekaan.
+            </p>
+        </div>
     </div>
-</section>
 
-<!-- PERJUANGAN FISIK -->
-<section id="perjuangan">
-
-    <div class="judul reveal">
-        <h2>Perjuangan Fisik</h2>
-        <p>Perlawanan rakyat Indonesia di berbagai daerah</p>
-    </div>
-
-    <div class="grid">
-
-        <div class="card reveal">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Diorama%20Perjuangan%20Rakyat%20Surabaya%20%E2%80%93%20Pertempuran%2010%20November%201945.jpg">
-            <div class="card-content">
-                <h3>1. Pertempuran Surabaya</h3>
-                <p>
-                    Terjadi pada 10 November 1945.
-                    Rakyat Surabaya melakukan perlawanan
-                    terhadap pasukan Sekutu. Semangat
-                    perjuangan rakyat menjadikan peristiwa
-                    ini sebagai simbol keberanian bangsa.
-                </p>
-            </div>
+    <div class="facts reveal">
+        <div class="fact">
+            <h3>1945</h3>
+            <p>Tahun terjadinya pertempuran pertama</p>
         </div>
 
-        <div class="card reveal">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bandung%20Lautan%20Api.jpg">
-            <div class="card-content">
-                <h3>2. Bandung Lautan Api</h3>
-                <p>
-                    Terjadi pada 23 Maret 1946.
-                    Rakyat dan pejuang membumihanguskan
-                    sebagian wilayah Bandung agar tidak
-                    dimanfaatkan oleh pihak Sekutu.
-                </p>
-            </div>
+        <div class="fact">
+            <h3>9 Desember</h3>
+            <p>Awal pertempuran Bojong Kokosan</p>
         </div>
 
-        <div class="card reveal">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/IWM-SE-5865-tank-Surabaya-19451127.jpg">
-            <div class="card-content">
-                <h3>3. Pertempuran Ambarawa</h3>
-                <p>
-                    Berlangsung pada November hingga
-                    Desember 1945. Pasukan Indonesia
-                    di bawah pimpinan Kolonel Soedirman
-                    berhasil memukul mundur Sekutu.
-                </p>
-            </div>
+        <div class="fact">
+            <h3>Sukabumi</h3>
+            <p>Lokasi peristiwa sejarah</p>
         </div>
-
-        <div class="card reveal">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Battle%20of%20Surabaya%20-%20British%20Troops%2C%20Impressions%20of%20the%20Fight%20...%20in%20Indonesia%2C%20p16.jpg">
-            <div class="card-content">
-                <h3>4. Medan Area</h3>
-                <p>
-                    Perlawanan rakyat Medan terhadap
-                    Sekutu dan NICA dimulai pada
-                    Oktober 1945. Perjuangan ini
-                    menunjukkan semangat rakyat Sumatra
-                    mempertahankan kemerdekaan.
-                </p>
-            </div>
-        </div>
-
     </div>
 </section>
 
-<!-- DIPLOMASI -->
-<section id="diplomasi">
+<!-- PERJUANGAN -->
+<section class="perjuangan" id="perjuangan">
 
-    <div class="judul reveal">
-        <h2>Perjuangan Diplomasi</h2>
-        <p>Mempertahankan kemerdekaan melalui perundingan</p>
+    <div class="section-title reveal">
+        <small>SEMANGAT PERLAWANAN</small>
+        <h2>Perjuangan Rakyat</h2>
+        <p>Peristiwa penting dalam mempertahankan kemerdekaan</p>
     </div>
 
-    <div class="grid">
+    <div class="cards">
 
         <div class="card reveal">
-            <div class="card-content">
-                <h3>Linggarjati (1946)</h3>
-                <p>
-                    Belanda mengakui secara de facto
-                    wilayah Republik Indonesia meliputi
-                    Jawa, Madura, dan Sumatra.
-                </p>
-            </div>
+            <div class="number">01</div>
+            <h3>Kedatangan Pasukan Sekutu</h3>
+            <p>
+            Kedatangan pasukan Sekutu bersama NICA
+            melalui jalur Bogor menuju Sukabumi
+            menimbulkan ketegangan dengan masyarakat
+            dan pejuang Republik Indonesia.
+            </p>
         </div>
 
         <div class="card reveal">
-            <div class="card-content">
-                <h3>Perjanjian Renville (1948)</h3>
-                <p>
-                    Perundingan yang menghasilkan
-                    kesepakatan gencatan senjata dan
-                    garis demarkasi yang dikenal
-                    sebagai Garis Van Mook.
-                </p>
-            </div>
+            <div class="number">02</div>
+            <h3>Perlawanan Rakyat</h3>
+            <p>
+            Para pejuang TKR, laskar perjuangan,
+            pemuda, dan masyarakat Sukabumi turut
+            mempertahankan wilayahnya dari ancaman
+            kembalinya penjajahan.
+            </p>
         </div>
 
         <div class="card reveal">
-            <div class="card-content">
-                <h3>Roem-Royen (1949)</h3>
-                <p>
-                    Menghasilkan kesepakatan untuk
-                    menghentikan konflik dan
-                    mengembalikan pemerintahan
-                    Republik Indonesia ke Yogyakarta.
-                </p>
-            </div>
+            <div class="number">03</div>
+            <h3>Pertempuran Bojong Kokosan</h3>
+            <p>
+            Pada 9 Desember 1945 terjadi pertempuran
+            antara para pejuang Indonesia dengan
+            pasukan Sekutu di kawasan Bojong Kokosan.
+            </p>
         </div>
 
         <div class="card reveal">
-            <div class="card-content">
-                <h3>Konferensi Meja Bundar (1949)</h3>
-                <p>
-                    Menghasilkan kesepakatan penyerahan
-                    kedaulatan kepada Republik Indonesia
-                    Serikat pada 27 Desember 1949.
-                </p>
-            </div>
+            <div class="number">04</div>
+            <h3>Perjuangan Berlanjut</h3>
+            <p>
+            Perlawanan di wilayah Sukabumi berlanjut
+            dalam periode berikutnya. Pertempuran
+            Bojong Kokosan juga berkaitan dengan
+            rangkaian peristiwa yang mendahului
+            Bandung Lautan Api.
+            </p>
         </div>
 
     </div>
 </section>
 
 <!-- TIMELINE -->
-<section>
+<section class="timeline" id="timeline">
 
-    <div class="judul reveal">
-        <h2>Timeline Perjuangan</h2>
-        <p>Peristiwa penting tahun 1945–1949</p>
+    <div class="section-title reveal">
+        <small>URUTAN PERISTIWA</small>
+        <h2>Timeline Sejarah</h2>
+        <p>Perjalanan perjuangan Bojong Kokosan</p>
     </div>
 
-    <div class="timeline">
+    <div class="timeline-list">
 
         <div class="event reveal">
             <h3>17 Agustus 1945</h3>
-            <p>Proklamasi Kemerdekaan Indonesia.</p>
+            <p>Indonesia memproklamasikan kemerdekaannya.</p>
         </div>
 
         <div class="event reveal">
-            <h3>10 November 1945</h3>
-            <p>Pertempuran besar di Surabaya.</p>
+            <h3>9 Desember 1945</h3>
+            <p>
+            Pertempuran Bojong Kokosan dimulai
+            di wilayah Parungkuda, Sukabumi.
+            </p>
         </div>
 
         <div class="event reveal">
-            <h3>23 Maret 1946</h3>
-            <p>Peristiwa Bandung Lautan Api.</p>
+            <h3>9–12 Desember 1945</h3>
+            <p>
+            Periode pertama pertempuran Bojong Kokosan
+            dan rangkaian perlawanan di wilayah Sukabumi.
+            </p>
         </div>
 
         <div class="event reveal">
-            <h3>25 Maret 1947</h3>
-            <p>Penandatanganan Perjanjian Linggarjati.</p>
+            <h3>10–14 Maret 1946</h3>
+            <p>
+            Periode kedua pertempuran Bojong Kokosan
+            sebagaimana dicatat dalam sejarah museum.
+            </p>
         </div>
 
         <div class="event reveal">
-            <h3>17 Januari 1948</h3>
-            <p>Penandatanganan Perjanjian Renville.</p>
-        </div>
-
-        <div class="event reveal">
-            <h3>7 Mei 1949</h3>
-            <p>Persetujuan Roem-Royen.</p>
-        </div>
-
-        <div class="event reveal">
-            <h3>27 Desember 1949</h3>
-            <p>Penyerahan kedaulatan kepada RIS.</p>
+            <h3>24 Maret 1946</h3>
+            <p>
+            Terjadinya peristiwa Bandung Lautan Api.
+            </p>
         </div>
 
     </div>
 </section>
 
 <!-- TOKOH -->
-<section id="tokoh">
+<section class="tokoh" id="tokoh">
 
-    <div class="judul reveal">
-        <h2>Tokoh Perjuangan</h2>
-        <p>Tokoh yang berperan mempertahankan kemerdekaan</p>
+    <div class="section-title reveal">
+        <small>PAHLAWAN PERJUANGAN</small>
+        <h2>Tokoh dan Peran</h2>
+        <p>Tokoh yang berkaitan dengan perjuangan Sukabumi</p>
     </div>
 
-    <div class="grid">
+    <div class="people">
 
-        <div class="tokoh reveal">
-            <h3>Soekarno</h3>
-            <p>Proklamator dan Presiden pertama Indonesia.</p>
+        <div class="person reveal">
+            <div class="symbol">★</div>
+            <h3>Letkol Eddie Sukardi</h3>
+            <p>
+            Pemimpin Resimen III TKR Sukabumi
+            yang berperan dalam perjuangan
+            mempertahankan wilayah Sukabumi.
+            </p>
         </div>
 
-        <div class="tokoh reveal">
-            <h3>Mohammad Hatta</h3>
-            <p>Proklamator dan tokoh diplomasi Indonesia.</p>
+        <div class="person reveal">
+            <div class="symbol">★</div>
+            <h3>Mayor Yahya Bahram Rangkuti</h3>
+            <p>
+            Tokoh militer yang memimpin Batalion I
+            dalam rangkaian perjuangan di wilayah Sukabumi.
+            </p>
         </div>
 
-        <div class="tokoh reveal">
-            <h3>Jenderal Soedirman</h3>
-            <p>Panglima Besar yang memimpin perjuangan militer.</p>
+        <div class="person reveal">
+            <div class="symbol">★</div>
+            <h3>Mayjen Didi Kartasasmita</h3>
+            <p>
+            Tokoh militer yang memiliki peran
+            dalam komando perjuangan di wilayah Jawa Barat.
+            </p>
         </div>
 
-        <div class="tokoh reveal">
-            <h3>Bung Tomo</h3>
-            <p>Tokoh yang membangkitkan semangat rakyat Surabaya.</p>
-        </div>
+    </div>
+</section>
 
-        <div class="tokoh reveal">
-            <h3>Sutan Sjahrir</h3>
-            <p>Perdana Menteri dan tokoh diplomasi Indonesia.</p>
-        </div>
+<!-- DAMPAK -->
+<section class="impact">
 
-        <div class="tokoh reveal">
-            <h3>Agus Salim</h3>
-            <p>Tokoh diplomasi yang memperjuangkan pengakuan Indonesia.</p>
-        </div>
+    <div class="section-title reveal">
+        <small>MAKNA SEJARAH</small>
+        <h2>Dampak dan Nilai Perjuangan</h2>
+    </div>
 
+    <div class="impact-box reveal">
+        <p>
+        Pertempuran Bojong Kokosan menunjukkan besarnya
+        semangat persatuan masyarakat Sukabumi dalam
+        mempertahankan kemerdekaan Indonesia.
+        Peristiwa ini juga menjadi bagian dari rangkaian
+        perjuangan yang berkaitan dengan Bandung Lautan Api.
+        </p>
+        <br>
+        <p>
+        Nilai-nilai yang dapat dipelajari adalah keberanian,
+        persatuan, rela berkorban, cinta tanah air,
+        dan semangat mempertahankan kedaulatan bangsa.
+        </p>
     </div>
 </section>
 
 <!-- KESIMPULAN -->
-<section class="kesimpulan reveal">
+<section class="conclusion">
 
-    <h2>Kesimpulan</h2>
+    <div class="reveal">
+        <small style="color:#d5a64b;letter-spacing:4px">
+        PENUTUP
+        </small>
 
-    <p>
-        Mempertahankan kemerdekaan Indonesia membutuhkan
-        persatuan, keberanian, pengorbanan, dan kecerdasan
-        dalam berdiplomasi. Perjuangan para pahlawan
-        membuktikan bahwa kemerdekaan bukan hanya
-        diperoleh melalui proklamasi, tetapi juga harus
-        dipertahankan bersama-sama.
-    </p>
+        <h2>Kesimpulan</h2>
 
-    <h2 style="margin-top:25px;color:white;">
-        MERDEKA ATAU MATI!
-    </h2>
+        <p>
+        Pertempuran Bojong Kokosan merupakan salah satu
+        peristiwa penting dalam sejarah perjuangan
+        mempertahankan kemerdekaan Indonesia.
+        Perjuangan rakyat Sukabumi membuktikan bahwa
+        kemerdekaan harus dijaga dengan persatuan,
+        keberanian, dan pengorbanan.
+        Semangat para pejuang hendaknya menjadi
+        inspirasi bagi generasi muda untuk mencintai
+        tanah air dan menghargai sejarah bangsa.
+        </p>
 
+        <h2 style="margin-top:40px">MERDEKA!</h2>
+
+        <a href="#home" class="btn">KEMBALI KE ATAS ↑</a>
+    </div>
+</section>
+
+<!-- IDENTITAS PEMBUAT -->
+<section class="identity" id="pembuat">
+
+    <div class="section-title reveal">
+        <small>IDENTITAS</small>
+        <h2>Profil Pembuat Website</h2>
+        <p>Informasi penyusun media pembelajaran sejarah</p>
+    </div>
+
+    <div class="identity-card reveal">
+
+        <div class="identity-icon">🎓</div>
+
+        <h3>Identitas Pembuat</h3>
+
+        <div class="identity-row">
+            <span>Nama</span>
+            <span>Satria Nur Israf</span>
+        </div>
+
+        <div class="identity-row">
+            <span>Kelas</span>
+            <span>TITL 1</span>
+        </div>
+
+        <div class="identity-row">
+            <span>Nomor Absen</span>
+            <span>34</span>
+        </div>
+
+        <div class="identity-row">
+            <span>Tema</span>
+            <span>Bojong Kokosan</span>
+        </div>
+
+        <p style="margin-top:25px;color:#d5a64b;font-style:italic">
+        "Menghargai sejarah adalah salah satu cara
+        menjaga semangat perjuangan bangsa."
+        </p>
+
+    </div>
 </section>
 
 <footer>
-    <p>Website Sejarah Indonesia | 1945–1949</p>
-    <p>Dibuat untuk Media Pembelajaran Sejarah</p>
-    <p>© 2026 - Semangat Mempertahankan Kemerdekaan</p>
+    <strong>SEJARAH INDONESIA</strong>
+    <p>Pertempuran Bojong Kokosan | 1945–1946</p>
+    <p style="margin-top:12px">
+    Dibuat oleh Satria Nur Israf
+    </p>
+    <p style="margin-top:10px">
+    © 2026 - Semangat Mempertahankan Kemerdekaan
+    </p>
 </footer>
 
 <script>
-
-// MEMBUAT ANIMASI HUJAN
-const rain = document.getElementById("rain");
-
-for (let i = 0; i < 100; i++) {
-
-    const drop = document.createElement("div");
-
-    drop.className = "drop";
-
-    drop.style.left = Math.random() * 100 + "%";
-
-    drop.style.animationDuration =
-        (0.5 + Math.random() * 0.8) + "s";
-
-    drop.style.animationDelay =
-        Math.random() * 3 + "s";
-
-    rain.appendChild(drop);
+function toggleMenu() {
+    document.getElementById("navMenu")
+    .classList.toggle("show");
 }
 
-// ANIMASI SAAT HALAMAN DIGULIR
-const observer = new IntersectionObserver((entries) => {
+function closeMenu() {
+    document.getElementById("navMenu")
+    .classList.remove("show");
+}
 
-    entries.forEach(entry => {
+// ANIMASI SCROLL
+function revealAnimation() {
+    const items = document.querySelectorAll(".reveal");
 
-        if (entry.isIntersecting) {
-            entry.target.classList.add("active");
+    items.forEach(item => {
+        const position = item.getBoundingClientRect().top;
+        const screen = window.innerHeight;
+
+        if(position < screen - 80) {
+            item.classList.add("active");
         }
-
     });
+}
 
-}, {
-    threshold: 0.15
-});
-
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
-
+window.addEventListener("scroll", revealAnimation);
+window.addEventListener("load", revealAnimation);
 </script>
 
 </body>
